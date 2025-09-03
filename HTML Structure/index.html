@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Israel Arowolo – Data Entry Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --secondary: #0d0d0d;
+      --light: #ffffff;
+      --text: #e0e0e0;
+      --accent: #ff8533;
+      --card-bg: rgba(255,255,255,0.05);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0; left: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--primary);
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--light);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--light);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--light);
+      margin-bottom: 1rem;
+    }
+
+    .typing {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--accent);
+      border-right: 3px solid var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 4s steps(30, end) forwards, blink 0.8s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.3s ease, transform 0.2s ease;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--light);
+    }
+
+    .about p {
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 500;
+      transition: transform 0.3s ease;
+    }
+
+    .skill-card:hover { transform: translateY(-8px); }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card img:hover {
+      transform: scale(1.05);
+    }
+
+    .tags {
+      margin: 0.8rem 0;
+    }
+
+    .tags span {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin: 0 0.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0,0,0,0.7);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      margin: 0 1rem;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover { color: var(--primary); }
+
+    /* Default nav */
+    nav {
+      display: flex;
+    }
+
+    /* Hamburger hidden on desktop */
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--light);
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Overlay (hidden by default) */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+      z-index: 900;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Mobile styles */
+    @media (max-width: 768px) {
+      nav {
+        display: flex;
+        flex-direction: column;
+        background: rgba(0,0,0,0.95);
+        position: absolute;
+        top: 70px;
+        right: -220px; /* hidden off-screen */
+        width: 200px;
+        padding: 1rem;
+        border-radius: 8px;
+        transition: right 0.3s ease;
+        z-index: 1001;
+      }
+
+      nav a {
+        margin: 1rem 0;
+        text-align: right;
+        display: block;
+      }
+
+      .hamburger { display: block; }
+
+      nav.active { right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Israel Arowolo</h1>
+    <nav id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Hamburger button -->
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <!-- Overlay background -->
+  <div class="overlay" id="overlay"></div>
+
+  <section class="hero" id="home">
+    <img src="/New folder/WhatsApp Image 2025-08-31 at 5.24.11 PM.jpeg" alt="Profile Photo">
+    <h2>Portfolio – Entry-Level Data Entry Specialist</h2>
+    <p class="typing">Accurate. Reliable. Ready to Grow.</p>
+    <a href="#contact" class="btn">Get in touch</a>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+      I am an entry-level Data Entry Specialist with a strong interest in helping businesses stay organized by managing their data with accuracy and efficiency. 
+      Over the past few months, I’ve gained hands-on experience through freelance projects and a contract role, using Excel, Google Sheets, and research platforms.  
+      I may be early in my career, but I bring attention to detail, fast learning ability, and a strong work ethic to every project.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills" id="skills">
+    <h2>Core Skills</h2>
+    <div class="skills">
+      <div class="skill-card">Accurate & Fast Data Entry</div>
+      <div class="skill-card">Research & Online Data Gathering</div>
+      <div class="skill-card">Data Cleaning & Formatting</div>
+      <div class="skill-card">Spreadsheet Management</div>
+      <div class="skill-card">Simple Reporting</div>
+      <div class="skill-card">Confidential Data Handling</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <h2>Project Showcase</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="/New folder/Screenshot 2024-10-25 220023.png" alt="Nightlife Database Project">
+        <div class="project-content">
+          <h3>Nightlife Database – Minnesota</h3>
+          <p>Collected and organized details of nightlife venues in Minnesota, including names, contacts, and websites into a structured dataset.</p>
+          <div class="tags">
+            <span>Excel</span>
+            <span>Research</span>
+            <span>Data Entry</span>
+          </div>
+          <a href="https://drive.google.com/your-sample-link" target="_blank" class="btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="/New folder/Screenshot 2024-10-25 215932.png" alt="Laparizone Directory">
+        <div class="project-content">
+          <h3>Business Directory – Laparizone</h3>
+          <p>Maintained a business directory database during a 3-month contract. Regular updates ensured accuracy and integrity of company data.</p>
+          <div class="tags">
+            <span>Data Verification</span>
+            <span>Collaboration</span>
+            <span>Google Sheets</span>
+          </div>
+          <a href="https://drive.google.com/your-sample-link" target="_blank" class="btn">View Report</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="/New folder/Screenshot 2024-10-25 215852.png" alt="Laparizone Business Directory Project">
+        <h3>Business Directory – Laparizone Contract</h3>
+        <p>
+          Assisted in building and maintaining a business directory. Verified data accuracy 
+          and ensured reliable reporting during a 3-month remote contract.
+        </p>
+        <div class="tags">
+          <span>Excel</span>
+          <span>Data Entry</span>
+          <span>Verification</span>
+        </div>
+        <a href="/New folder/Screenshot 2024-10-25 215852.png" target="_blank" class="btn">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="about" id="contact">
+    <h2>Let’s Work Together!</h2>
+    <p style="text-align: center; margin-bottom: 2rem;">
+      Looking for accurate and reliable data entry? Reach out today!
+    </p>
+    <div style="text-align: center;">
+      <a href="mailto:damolaarowolo1@gmail.com" class="btn">Email Me</a>
+      <a href="https://wa.me/2349161320452" target="_blank" class="btn">WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Israel Arowolo. All Rights Reserved.</p>
+    <div>
+      <a href="#">Twitter</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Upwork</a>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+    const overlay = document.getElementById("overlay");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      overlay.classList.toggle("active");
+      hamburger.classList.toggle("active");
+
+      // Change ☰ to ✖
+      if (hamburger.classList.contains("active")) {
+        hamburger.textContent = "✖";
+      } else {
+        hamburger.textContent = "☰";
+      }
+    });
+
+    // Auto-close on link click
+    document.querySelectorAll("#nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        overlay.classList.remove("active");
+        hamburger.classList.remove("active");
+        hamburger.textContent = "☰";
+      });
+    });
+
+    // Close menu if overlay clicked
+    overlay.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      overlay.classList.remove("active");
+      hamburger.classList.remove("active");
+      hamburger.textContent = "☰";
+    });
+  </script>
+</body>
+</html>
+
